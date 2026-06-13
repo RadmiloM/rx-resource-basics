@@ -1,1 +1,15 @@
 <p>posts works!</p>
+<p>Post id is {{postId()}}</p>
+@if(postResource.isLoading()) {
+    <p>Loading....</p>
+}
+
+@if(postResource.error()) {
+    <p>Error: {{postResource.error()}}</p>
+}
+<h1>Post title: </h1>
+<h3>{{postResource.value()?.userId}}</h3>
+<h3>{{postResource.value()?.title}}</h3>
+
+<button (click)="previousValue()">Previous</button>
+<button (click)="nextValue()">Next</button>
